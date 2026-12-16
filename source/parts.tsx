@@ -22,7 +22,7 @@ export function makePart(c: { ref: string; role: string; value: string }, place:
   if (r.edge) common.allowOffBoard = true  // edge connector: its body may reach past the board edge
   if (r.lcsc) common.supplierPartNumbers = { jlcpcb: [r.lcsc] }
   if (r.eco) return makeHdmiProtection(c as any, common)
-  if (r.kind === "TP") return <testpoint key={c.ref} {...common} footprintVariant="pad" padDiameter={1} />
+  if (r.kind === "TP") return <testpoint key={c.ref} {...common} footprintVariant="pad" padDiameter={1} doNotPlace />  // a bare pad: nothing to assemble
   if (r.kind === "LED") return <led key={c.ref} {...common} color="red" footprint={r.fp} manufacturerPartNumber={r.mpn} />
   if (r.import) {
     const C = (IMPORTS as any)[r.import]

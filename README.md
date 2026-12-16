@@ -71,11 +71,21 @@ The board is generated from data:
 | checks on the built board | `python3 tools/check.py` |
 | signal simulations | `python3 sim/export.py && python3 sim/run.py` |
 
+Before publishing, `tools/fix-pnp.ts` checks every placed part's rotation against its JLCPCB footprint and writes the
+pin-1 data the pick-and-place export needs (`CIRCUIT=index.circuit.json CPL=cpl.csv bun tools/fix-pnp.ts`, with
+`@tscircuit/eval`, `@tscircuit/circuit-json-util`, `circuit-json` and `circuit-json-to-pnp-csv` installed; exits 1 if
+any part is left unverified). It finds pin 1 by name, by quadrant, or for connectors whose pins have no number, by
+the quarter turn that lays our pads onto JLCPCB's. Test points TP1–TP11 are bare pads marked `doNotPlace`, so they
+stay out of the BOM and pick-and-place file.
+
 Publishing to tscircuit.com uses the prebuilt board, so the site does not build it again: copy `index.circuit.json`
-to `dist/index/circuit.json` and run `tsci push index.tsx --include-dist` with a tsci CLI recent enough to record
-the uploaded dist as the build (it prints "Using uploaded dist as the build, skipping cloud build"). The upload
-holds only what the board build needs: `index.tsx`, `source/`, `board-data/`, `imports/`, the config files and the
-dist. Fabrication files are generated from the site.
+(after `fix-pnp.ts`) to `dist/index/circuit.json` and run `tsci push index.tsx --include-dist` with a tsci CLI recent
+enough to record the uploaded dist as the build (it prints "Using uploaded dist as the build, skipping cloud build").
+The upload holds only what the board build needs: `index.tsx`, `source/`, `board-data/`, `imports/`, the config files
+and the dist. Fabrication files are generated from the site.
+
+`python3 tools/jlc_stock.py [boards]` checks stock and price of every part on JLCPCB's public parts search (no
+account needed) and lists any part with too little stock for that many boards.
 
 `tools/check.py` measures exact geometry against JLCPCB's rules: copper clearance, hole to copper, hole to hole,
 copper to edge, and that every net is one piece and no two nets touch.
@@ -108,7 +118,10 @@ against an 8 ns symbol).
   the header's housing).
 - `design/route/right.py`, run from scratch, does not find a route for HDMI_5V. The same happens on the first
   commit; the routed copper in `ext/right.json` is complete and passes every check.
-
+- Three ball-grid parts keep the module's pads, which are under JLCPCB's 0.25 mm minimum: the SoC U1 (0.22 mm), the
+  eMMC U6 (0.24 mm) and the SYR837 regulator U4 (0.208 mm). At 0.25 mm in the files, about 135 fan-out via holes
+  would come under 0.2 mm from a pad and 23 tracks to 0.085 mm, so the pads stay as designed. JLCPCB enlarges them
+  on request at order time (their "Suggestion 1"), and the order note accepts those spacings.
 - The USB-C socket's own footprint has two locating pegs 0.17 mm from its shell pads (the part's recommended
   footprint).
 - 16 via holes of the module core sit at exactly 0.200 mm from other copper, JLCPCB's limit, as on the module.
