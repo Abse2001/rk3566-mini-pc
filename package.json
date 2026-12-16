@@ -1,0 +1,20 @@
+{
+  "name": "rk3566-mini-pc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RK3566 + 2 GB LPDDR4X mini PC, 6 layers: HDMI, gigabit Ethernet, USB-C power and data, two USB-A, microSD, 40-pin header. Built on the routed RK3566 LPDDR4X module core",
+  "main": "index.tsx",
+  "scripts": {
+    "build": "tsx build.mts",
+    "fabricate": "npm run build && node --stack-size=4096 --import tsx export-gerbers.mts"
+  },
+  "dependencies": {
+    "@tscircuit/core": "0.0.1736",
+    "@tscircuit/props": "0.0.724",
+    "react": "19.3.1",
+    "circuit-json-to-gerber": "0.0.120"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15"
+  }
+}

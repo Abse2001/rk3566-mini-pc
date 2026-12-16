@@ -1,0 +1,6 @@
+node_modules
+dist
+index.circuit.json
+__pycache__
+*.pyc
+work/
