@@ -98,8 +98,12 @@ def _trace(w, net, run, win, cut=False):
     ls = LineString([(q[0], q[1]) for q in run])
     if not ls.intersects(win):
         return
-    if cut:   # a trimmed trace keeps others away along its length only, so that its neighbours can be continued past its end
-        w.claim(ls.buffer(run[0][3] / 2 + CLEAR + W / 2 + w.slack, cap_style="flat"), [run[0][2]], net)
+    if cut:
+        # a trimmed trace: along its length it keeps others away like any trace; round its cut ends only the exact
+        # clearance, without the grid's margin, so that lines beside it can still pass close to where it stops
+        r = run[0][3] / 2 + CLEAR + W / 2
+        w.claim(ls.buffer(r + w.slack, cap_style="flat").union(Point(ls.coords[0]).buffer(r)).union(Point(ls.coords[-1]).buffer(r)),
+                [run[0][2]], net)
     else:
         w.add_copper(ls.buffer(run[0][3] / 2), [run[0][2]], net)
     for q in run:

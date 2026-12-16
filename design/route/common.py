@@ -4,7 +4,7 @@ import math
 
 from shapely.geometry import LineString
 
-from grid import MICRO, ROOT, SIG, VIA, W, length, simplify
+from grid import MICRO, ROOT, SIG, SMALL, VIA, W, length, simplify
 
 
 def pin(w, ref, n):
@@ -185,9 +185,10 @@ def take(w, net, ref, n):
     raise KeyError((net, ref, n))
 
 
-def drop(w, net, region, width=0.2, via=VIA):
+def drop(w, net, region, width=0.2, via=VIA, fallback=((0.2, SMALL), (W, SMALL))):
     """Gives every remaining pad of a plane net a way into its plane: the nearest spot inside region where a
-    via fits, or a via / through hole of the net that is already there."""
+    via fits, or a via / through hole of the net that is already there. Where the given width and via find no
+    spot, each (width, via) of fallback is tried in turn, for that pad only."""
     import numpy as np
     for t in list(w.todo.get(net, [])):
         if t[0] is None:
@@ -197,15 +198,18 @@ def drop(w, net, region, width=0.2, via=VIA):
             if l is None:
                 have[w.iy(y), w.ix(x)] = True
         have &= region
-        ok = (w.via_ok((net,), via) & region) | have
-        path = w.route_to_mask(net, t[:3], ok, width)
-        if path is None:
+        for wd, v in ((width, via), *fallback):
+            ok = (w.via_ok((net,), v) & region) | have
+            path = w.route_to_mask(net, t[:3], ok, wd)
+            if path is not None:
+                break
+        else:
             raise RuntimeError(f"no plane via for {net} at {t[3]}.{t[4][-1]}")
         if len(path) > 1:
-            w.add_trace(net, t[0], simplify([(x, y) for _, x, y in path]), width)
+            w.add_trace(net, t[0], simplify([(x, y) for _, x, y in path]), wd)
         j, i = w.iy(path[-1][2]), w.ix(path[-1][1])
         if not have[j, i]:
-            w.place_via(net, path[-1][1], path[-1][2], via)
+            w.place_via(net, path[-1][1], path[-1][2], v)
     w.todo[net] = []
 
 

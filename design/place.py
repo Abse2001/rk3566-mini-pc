@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FRAME = (16.5, -24.0)
 BOARD = dict(x0=-43.0, x1=50.0, y0=-27.5, y1=27.5)
 # mounting holes: the module's four stay, two more hold the left end
-HOLES = [(-16.5, 24), (16.5, 24), (-16.5, -24), (16.5, -24), (-39.5, 24.5), (-39.5, -24.5)]
+HOLES = [(-16.5, 24), (16.5, 24), (-16.5, -24), (16.5, -24), (-34.6, 24.2), (-35.0, -8.6)]
 
 core = json.loads((ROOT / "design/core-placement.json").read_text())
 eco = json.loads((ROOT / "design/eco-placement.json").read_text())
@@ -83,23 +83,25 @@ at("C187", 26.2, 23.9, 0)
 at("C188", 29.2, 10.3, 90, "bottom")
 at("R59", 46.6, 11.9, 90, "bottom")
 at("R60", 46.6, 22.7, 90, "bottom")
-# ---- left: microSD, 40-pin header, buttons, activity LED ----
-at("J7", -35.1, -10.0, 270)
-at("U18", -31.7, -21.6, 0)
-at("R61", -33.9, -21.0, 90)
-at("C189", -31.7, -24.4, 0)
-at("C190", -29, -22.6, 90)
-at("C191", -35.5, -21.0, 90)
-at("J8", -25.0, 0.0, 90)
-at("SW2", -36.5, 4.5, 0)
-at("SW3", -36.5, 11.5, 0)
-at("D12", -37.0, 18.0, 0)
-at("R62", -34.0, 18.0, 0)
-# 3.3 V regulator for this side, on the bottom under the load switch
-at("U19", -33.5, -23.0, 180, "bottom")
-at("C192", -28.3, -25.6, 90, "bottom")
-at("C193", -28.3, -22.6, 90, "bottom")
-at("C194", -28.3, -20.05, 90, "bottom")
+# ---- left: 40-pin header along the west edge, microSD on the south edge (card goes in from the south), buttons and
+# the activity LED in the north. The 17 mm between the core and the header is the room in which the header's lines,
+# which leave the core side by side in a 9 mm window, spread out to the pins.
+at("J8", -40.2, 0.0, 90)
+at("J7", -28.9, -18.0, 0)         # signal pads on its north side; the shell's front stays 0.1 mm inside the edge
+at("U18", -27.7, -7.5, 0)         # card power switch, north of the card's pads
+at("R61", -29.9, -6.9, 90)
+at("C189", -27.7, -10.3, 0)
+at("C190", -25.0, -8.5, 90)
+at("C191", -31.5, -6.9, 90)
+at("SW2", -25.5, 23.5, 0)
+at("SW3", -25.5, 17.5, 0)
+at("D12", -33.5, 19.0, 0)
+at("R62", -30.5, 19.0, 0)
+# 3.3 V regulator for this side, on the bottom
+at("U19", -30.0, 12.0, 180, "bottom")
+at("C192", -24.8, 9.4, 90, "bottom")
+at("C193", -24.8, 12.4, 90, "bottom")
+at("C194", -24.8, 14.95, 90, "bottom")
 
 # the Ethernet chip's five 1.0 V capacitors sit on the bottom side under the chip
 for ref, (x, y, rot) in {"C179": (24.2, 18.2, 180), "C180": (24.2, 17.0, 180), "C181": (24.2, 15.8, 180), "C182": (26.5, 18.2, 0), "C183": (26.5, 15.8, 0)}.items():

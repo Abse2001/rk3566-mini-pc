@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
@@ -69,7 +69,7 @@ for layer, net, region in SPEC:
 # ---- the core's own planes get clearance holes for new vias that go through them (the reopened strip on the left) ----
 core = json.loads((ROOT / "core/core.json").read_text())
 new_vias = [v for v in right["vias"] + left["vias"] if abs(v["x"]) < 20.0]
-drop_pours = []
+drop_pours, cut_pours = [], {}
 for k, p in enumerate(core["pours"]):
     g = Polygon(p["outer"], p["holes"]).buffer(0)
     holes = [Point(v["x"], v["y"]).buffer(max(v["d"] / 2 + GAP, v["hole"] / 2 + HOLE_GAP)) for v in new_vias
@@ -80,9 +80,26 @@ for k, p in enumerate(core["pours"]):
     parts = sorted(getattr(g2, "geoms", [g2]), key=lambda q: -q.area)
     assert all(q.area < MIN_AREA for q in parts[1:]), f"a new via cuts core plane {p['layer']} {p['net']} in two"
     drop_pours.append(k)
-    part = parts[0]
+    cut_pours[k] = (parts[0], len(holes))
+
+# A small piece of a core plane that the holes leave touching nothing of its net (no other piece of its plane, no via
+# or trace of its net that stays) is removed; it would be an island.
+gone_v = {(round(x, 4), round(y, 4)) for x, y in left.get("drop_vias", [])}
+gone_t = set(left.get("drop_traces", [])) | set(right.get("drop_traces", []))
+for k, (part, n_holes) in cut_pours.items():
+    p = core["pours"][k]
+    if part.area < 1.0:
+        others = [cut_pours[j][0] if j in cut_pours else Polygon(q["outer"], q["holes"]).buffer(0)
+                  for j, q in enumerate(core["pours"]) if j != k and q["net"] == p["net"] and q["layer"] == p["layer"]]
+        vias = [Point(v["x"], v["y"]).buffer(v["d"] / 2) for v in core["vias"] + new_vias
+                if v["net"] == p["net"] and (round(v["x"], 4), round(v["y"], 4)) not in gone_v]
+        lines = [LineString([(q["x"], q["y"]) for q in t["route"]]).buffer(t["route"][0]["width"] / 2) for i, t in enumerate(core["traces"])
+                 if t["net"] == p["net"] and i not in gone_t and t["route"][0]["layer"] == p["layer"] and len(t["route"]) > 1]
+        if not any(part.distance(o) < 1e-6 for o in others + vias + lines):
+            print(f"core plane {p['layer']} {p['net']}: a {part.area:.2f} mm2 piece left touching nothing of its net by the holes, removed")
+            continue
     pours.append(dict(net=p["net"], layer=p["layer"], outer=[list(c) for c in part.exterior.coords], holes=[[list(c) for c in r.coords] for r in part.interiors]))
-    print(f"core plane {p['layer']} {p['net']}: {len(holes)} clearance hole(s) for new vias")
+    print(f"core plane {p['layer']} {p['net']}: {n_holes} clearance hole(s) for new vias")
 
 out.write_text(json.dumps(dict(pours=pours, drop_pours=drop_pours), separators=(",", ":")))
 copper = dict(traces=right["traces"] + right.get("kept", []) + left["traces"] + left.get("kept", []), vias=right["vias"] + left["vias"], pours=pours,

@@ -1,5 +1,5 @@
 {
- "seconds": 234,
+ "seconds": 239,
  "results": [
   {
    "iface": "LPDDR4X DQ write",
@@ -5891,11 +5891,11 @@
      0.73
     ],
     [
-     "DDR_CA4_b",
+     "DDR_DQ0_b",
      0.28
     ],
     [
-     "DDR_DQ0_b",
+     "DDR_CA4_b",
      0.28
     ],
     [
@@ -5996,11 +5996,11 @@
      0.73
     ],
     [
-     "DDR_CA4_b",
+     "DDR_DQ0_b",
      0.28
     ],
     [
-     "DDR_DQ0_b",
+     "DDR_CA4_b",
      0.28
     ],
     [
@@ -14223,35 +14223,35 @@
    "label": "CM4_SD_CLK",
    "corner": "typ",
    "rate": 416,
-   "height_mV": 1676.3388118434714,
-   "width_UI": 0.8244592346089851,
-   "mask_margin_mV": 398.9298971536482,
+   "height_mV": 1684.0736161402465,
+   "width_UI": 0.8223793677204659,
+   "mask_margin_mV": 399.28419245969314,
    "pass_": true,
-   "swing_mV": 1695.3430817172339,
-   "overshoot_mV": 160.08921326718252,
-   "undershoot_mV": -160.10179545833415,
-   "xtalk_mV": 9.33739999066426,
-   "high_min_V": 1.6858350528125323,
-   "low_max_V": 0.009496240969060838,
+   "swing_mV": 1694.7982615208239,
+   "overshoot_mV": 180.86100082704883,
+   "undershoot_mV": -180.87540205286666,
+   "xtalk_mV": 4.579931488222359,
+   "high_min_V": 1.6894292868994862,
+   "low_max_V": 0.00535567075923963,
    "delay_ps": [
-    335.8
+    365.8
    ],
    "top_aggressors": [
     [
-     "CM4_SD_DAT3",
-     5.22
+     "CM4_GPIO22",
+     2.88
     ],
     [
-     "CM4_GPIO22",
-     3.34
+     "CM4_GPIO23",
+     0.81
+    ],
+    [
+     "CM4_GPIO11",
+     0.41
     ],
     [
      "CM4_SD_CMD",
      0.24
-    ],
-    [
-     "CM4_GPIO14",
-     0.16
     ]
    ]
   },
@@ -14260,35 +14260,35 @@
    "label": "CM4_SD_CLK",
    "corner": "weak_heavy",
    "rate": 416,
-   "height_mV": 1397.4625303314133,
-   "width_UI": 0.6397670549084858,
-   "mask_margin_mV": 65.65229202190665,
+   "height_mV": 1405.66901776214,
+   "width_UI": 0.6443427620632279,
+   "mask_margin_mV": 69.52787317379611,
    "pass_": true,
-   "swing_mV": 1696.5345057423176,
-   "overshoot_mV": -0.017904150585668077,
+   "swing_mV": 1696.1136745322542,
+   "overshoot_mV": -0.020264064400032922,
    "undershoot_mV": 0.0,
-   "xtalk_mV": 9.33739999066426,
-   "high_min_V": 1.5469878626988902,
-   "low_max_V": 0.14952533236747698,
+   "xtalk_mV": 4.579931488222359,
+   "high_min_V": 1.5508792911266136,
+   "low_max_V": 0.14521027336447376,
    "delay_ps": [
-    335.8
+    365.8
    ],
    "top_aggressors": [
     [
-     "CM4_SD_DAT3",
-     5.22
+     "CM4_GPIO22",
+     2.88
     ],
     [
-     "CM4_GPIO22",
-     3.34
+     "CM4_GPIO23",
+     0.81
+    ],
+    [
+     "CM4_GPIO11",
+     0.41
     ],
     [
      "CM4_SD_CMD",
      0.24
-    ],
-    [
-     "CM4_GPIO14",
-     0.16
     ]
    ]
   },
@@ -14297,35 +14297,35 @@
    "label": "CM4_SD_CLK",
    "corner": "strong_light",
    "rate": 416,
-   "height_mV": 1675.4619739643354,
-   "width_UI": 0.7949251247920133,
-   "mask_margin_mV": 387.10448752564974,
+   "height_mV": 1684.3442767700678,
+   "width_UI": 0.8136439267886856,
+   "mask_margin_mV": 378.9127114404982,
    "pass_": true,
-   "swing_mV": 1694.3239334467255,
-   "overshoot_mV": 536.8588854755028,
-   "undershoot_mV": -536.8692993745368,
-   "xtalk_mV": 9.33739999066426,
-   "high_min_V": 1.684888324190203,
-   "low_max_V": 0.00942634297292418,
+   "swing_mV": 1693.7033322573438,
+   "overshoot_mV": 552.5576300566863,
+   "undershoot_mV": -552.5694377043626,
+   "xtalk_mV": 4.579931488222359,
+   "high_min_V": 1.68901860766576,
+   "low_max_V": 0.004674330895692162,
    "delay_ps": [
-    335.8
+    365.8
    ],
    "top_aggressors": [
-    [
-     "CM4_SD_DAT3",
-     5.22
-    ],
     [
      "CM4_GPIO22",
-     3.34
+     2.88
+    ],
+    [
+     "CM4_GPIO23",
+     0.81
+    ],
+    [
+     "CM4_GPIO11",
+     0.41
     ],
     [
      "CM4_SD_CMD",
      0.24
-    ],
-    [
-     "CM4_GPIO14",
-     0.16
     ]
    ]
   },
@@ -14334,27 +14334,27 @@
    "label": "CM4_SD_CMD",
    "corner": "typ",
    "rate": 208,
-   "height_mV": 1683.1450170936191,
-   "width_UI": 0.6695091514143094,
-   "mask_margin_mV": 397.59998410039276,
+   "height_mV": 1650.3925927457585,
+   "width_UI": 0.6701331114808652,
+   "mask_margin_mV": 379.7093296527374,
    "pass_": true,
-   "swing_mV": 1694.1463336080033,
-   "overshoot_mV": 200.6013374315958,
-   "undershoot_mV": -200.6081944117857,
-   "xtalk_mV": 5.395750976818688,
-   "high_min_V": 1.6886421117686412,
-   "low_max_V": 0.005497094675022048,
+   "swing_mV": 1694.2892551816838,
+   "overshoot_mV": 209.44905522137725,
+   "undershoot_mV": -209.45593386470173,
+   "xtalk_mV": 21.830057248748147,
+   "high_min_V": 1.6723375342411138,
+   "low_max_V": 0.02194494149535514,
    "delay_ps": [
-    387.9
+    395.8
    ],
    "top_aggressors": [
     [
      "CM4_SD_DAT2",
-     2.65
+     11.77
     ],
     [
      "CM4_SD_DAT0",
-     2.04
+     9.55
     ],
     [
      "CM4_SD_CLK",
@@ -14371,27 +14371,27 @@
    "label": "CM4_SD_CMD",
    "corner": "weak_heavy",
    "rate": 208,
-   "height_mV": 1665.9600030041236,
-   "width_UI": 0.6607737104825291,
-   "mask_margin_mV": 298.65711975694234,
+   "height_mV": 1632.802902331885,
+   "width_UI": 0.6628535773710482,
+   "mask_margin_mV": 282.66169999428416,
    "pass_": true,
-   "swing_mV": 1695.585067499377,
-   "overshoot_mV": -0.009063962902233769,
+   "swing_mV": 1695.6800051661253,
+   "overshoot_mV": -0.009148051461460582,
    "undershoot_mV": 0.0,
-   "xtalk_mV": 5.395750976818688,
-   "high_min_V": 1.6807669655794224,
-   "low_max_V": 0.014806962575298923,
+   "xtalk_mV": 21.830057248748147,
+   "high_min_V": 1.6642358341102677,
+   "low_max_V": 0.03143293177838263,
    "delay_ps": [
-    387.9
+    395.8
    ],
    "top_aggressors": [
     [
      "CM4_SD_DAT2",
-     2.65
+     11.77
     ],
     [
      "CM4_SD_DAT0",
-     2.04
+     9.55
     ],
     [
      "CM4_SD_CLK",
@@ -14408,27 +14408,27 @@
    "label": "CM4_SD_CMD",
    "corner": "strong_light",
    "rate": 208,
-   "height_mV": 1681.8777450711377,
-   "width_UI": 0.6665973377703827,
-   "mask_margin_mV": 270.9200676307566,
+   "height_mV": 1649.1346831557426,
+   "width_UI": 0.6711730449251248,
+   "mask_margin_mV": 249.2443007123486,
    "pass_": true,
-   "swing_mV": 1692.904805996878,
-   "overshoot_mV": 582.8283381214659,
-   "undershoot_mV": -582.8337706642936,
-   "xtalk_mV": 5.395750976818688,
-   "high_min_V": 1.6873887709936637,
-   "low_max_V": 0.005511025922525866,
+   "swing_mV": 1693.0574453402019,
+   "overshoot_mV": 587.9041755022712,
+   "undershoot_mV": -587.9096289222579,
+   "xtalk_mV": 21.830057248748147,
+   "high_min_V": 1.6710935502102828,
+   "low_max_V": 0.021958867054540254,
    "delay_ps": [
-    387.9
+    395.8
    ],
    "top_aggressors": [
     [
      "CM4_SD_DAT2",
-     2.65
+     11.77
     ],
     [
      "CM4_SD_DAT0",
-     2.04
+     9.55
     ],
     [
      "CM4_SD_CLK",
@@ -14445,35 +14445,35 @@
    "label": "CM4_SD_DAT0",
    "corner": "typ",
    "rate": 208,
-   "height_mV": 1672.5254471290214,
-   "width_UI": 0.6684692179700499,
-   "mask_margin_mV": 402.9422602134152,
+   "height_mV": 1622.5607266285967,
+   "width_UI": 0.6722129783693843,
+   "mask_margin_mV": 372.46214221002566,
    "pass_": true,
-   "swing_mV": 1695.05150655499,
-   "overshoot_mV": 149.9714672495054,
-   "undershoot_mV": -149.9770805936418,
-   "xtalk_mV": 11.183867347258587,
-   "high_min_V": 1.6837860194039647,
-   "low_max_V": 0.011260572274943223,
+   "swing_mV": 1694.4057908210004,
+   "overshoot_mV": 185.3841930307878,
+   "undershoot_mV": -185.39065305246916,
+   "xtalk_mV": 35.83120807387441,
+   "high_min_V": 1.6584800592512052,
+   "low_max_V": 0.035919331017708944,
    "delay_ps": [
-    343.6
+    374.4
    ],
    "top_aggressors": [
+    [
+     "CM4_SD_DAT1",
+     19.2
+    ],
+    [
+     "CM4_SD_CMD",
+     9.55
+    ],
     [
      "CM4_SD_DAT3",
      6.36
     ],
     [
-     "CM4_SD_CMD",
-     1.92
-    ],
-    [
-     "CM4_SD_DAT1",
-     1.55
-    ],
-    [
-     "CM4_GPIO14",
-     0.52
+     "SD_PWR_ON",
+     0.45
     ]
    ]
   },
@@ -14482,35 +14482,35 @@
    "label": "CM4_SD_DAT0",
    "corner": "weak_heavy",
    "rate": 208,
-   "height_mV": 1651.4805856141372,
-   "width_UI": 0.6451747088186356,
-   "mask_margin_mV": 274.1591412775459,
+   "height_mV": 1604.1889243122264,
+   "width_UI": 0.6520382695507487,
+   "mask_margin_mV": 260.9691419434306,
    "pass_": true,
-   "swing_mV": 1696.3461736779534,
-   "overshoot_mV": -0.007321964555773164,
+   "swing_mV": 1695.8321240539237,
+   "overshoot_mV": -0.008499095850877936,
    "undershoot_mV": 0.0,
-   "xtalk_mV": 11.183867347258587,
-   "high_min_V": 1.6739088731227088,
-   "low_max_V": 0.022428287508571586,
+   "xtalk_mV": 35.83120807387441,
+   "high_min_V": 1.6500053006950064,
+   "low_max_V": 0.0458163763827799,
    "delay_ps": [
-    343.6
+    374.4
    ],
    "top_aggressors": [
+    [
+     "CM4_SD_DAT1",
+     19.2
+    ],
+    [
+     "CM4_SD_CMD",
+     9.55
+    ],
     [
      "CM4_SD_DAT3",
      6.36
     ],
     [
-     "CM4_SD_CMD",
-     1.92
-    ],
-    [
-     "CM4_SD_DAT1",
-     1.55
-    ],
-    [
-     "CM4_GPIO14",
-     0.52
+     "SD_PWR_ON",
+     0.45
     ]
    ]
   },
@@ -14519,35 +14519,35 @@
    "label": "CM4_SD_DAT0",
    "corner": "strong_light",
    "rate": 208,
-   "height_mV": 1671.370687113957,
-   "width_UI": 0.6659733777038269,
-   "mask_margin_mV": 288.9034647000608,
+   "height_mV": 1621.2905140699827,
+   "width_UI": 0.6693011647254575,
+   "mask_margin_mV": 249.51845508322063,
    "pass_": true,
-   "swing_mV": 1693.8603636031423,
-   "overshoot_mV": 507.4600145760557,
-   "undershoot_mV": -507.46449382326597,
-   "xtalk_mV": 11.183867347258587,
-   "high_min_V": 1.682613454713918,
-   "low_max_V": 0.011242767599960865,
+   "swing_mV": 1693.1038498111595,
+   "overshoot_mV": 534.7826707522789,
+   "undershoot_mV": -534.787822559552,
+   "xtalk_mV": 35.83120807387441,
+   "high_min_V": 1.6571947939419975,
+   "low_max_V": 0.03590427987201472,
    "delay_ps": [
-    343.6
+    374.4
    ],
    "top_aggressors": [
+    [
+     "CM4_SD_DAT1",
+     19.2
+    ],
+    [
+     "CM4_SD_CMD",
+     9.55
+    ],
     [
      "CM4_SD_DAT3",
      6.36
     ],
     [
-     "CM4_SD_CMD",
-     1.92
-    ],
-    [
-     "CM4_SD_DAT1",
-     1.55
-    ],
-    [
-     "CM4_GPIO14",
-     0.52
+     "SD_PWR_ON",
+     0.45
     ]
    ]
   },
@@ -14556,35 +14556,35 @@
    "label": "CM4_SD_DAT1",
    "corner": "typ",
    "rate": 208,
-   "height_mV": 1685.8935884107632,
-   "width_UI": 0.677828618968386,
-   "mask_margin_mV": 400.2330686325765,
+   "height_mV": 1646.647183308638,
+   "width_UI": 0.6782445923460898,
+   "mask_margin_mV": 383.3481702522882,
    "pass_": true,
-   "swing_mV": 1694.020186251933,
-   "overshoot_mV": 203.07564899843777,
-   "undershoot_mV": -203.08256863287366,
-   "xtalk_mV": 3.972824088341512,
-   "high_min_V": 1.6899532889245972,
-   "low_max_V": 0.004059693496658881,
+   "swing_mV": 1693.7736959664667,
+   "overshoot_mV": 196.66798164329458,
+   "undershoot_mV": -196.67510081079652,
+   "xtalk_mV": 23.476134331882598,
+   "high_min_V": 1.6702067314610578,
+   "low_max_V": 0.023559548152419823,
    "delay_ps": [
-    390.7
+    386.1
    ],
    "top_aggressors": [
     [
      "CM4_SD_DAT0",
-     1.64
+     19.2
     ],
     [
      "CM4_GPIO18",
-     1.16
+     2.4
+    ],
+    [
+     "CM4_GPIO15",
+     0.74
     ],
     [
      "SARADC_VIN3",
      0.58
-    ],
-    [
-     "CM4_SD_DAT3",
-     0.26
     ]
    ]
   },
@@ -14593,101 +14593,134 @@
    "label": "CM4_SD_DAT1",
    "corner": "weak_heavy",
    "rate": 208,
-   "height_mV": 1670.4970398866199,
-   "width_UI": 0.6695091514143094,
-   "mask_margin_mV": 302.89569130649517,
+   "height_mV": 1629.5293862005087,
+   "width_UI": 0.6576539101497504,
+   "mask_margin_mV": 277.94591047821126,
    "pass_": true,
-   "swing_mV": 1695.547810642774,
-   "overshoot_mV": -0.00912913469175436,
+   "swing_mV": 1695.3735102701166,
+   "overshoot_mV": -0.0093374694836168,
+   "undershoot_mV": -0.0017144267199231678,
+   "xtalk_mV": 23.476134331882598,
+   "high_min_V": 1.6624457137312671,
+   "low_max_V": 0.032916327530758474,
+   "delay_ps": [
+    386.1
+   ],
+   "top_aggressors": [
+    [
+     "CM4_SD_DAT0",
+     19.2
+    ],
+    [
+     "CM4_GPIO18",
+     2.4
+    ],
+    [
+     "CM4_GPIO15",
+     0.74
+    ],
+    [
+     "SARADC_VIN3",
+     0.58
+    ]
+   ]
+  },
+  {
+   "iface": "microSD SDR104 208 MHz",
+   "label": "CM4_SD_DAT1",
+   "corner": "strong_light",
+   "rate": 208,
+   "height_mV": 1645.1932640889231,
+   "width_UI": 0.6759567387687188,
+   "mask_margin_mV": 260.3794389753208,
+   "pass_": true,
+   "swing_mV": 1692.3079680429782,
+   "overshoot_mV": 541.3232872787561,
+   "undershoot_mV": -541.3289786873272,
+   "xtalk_mV": 23.476134331882598,
+   "high_min_V": 1.6687479820133264,
+   "low_max_V": 0.023554717924403373,
+   "delay_ps": [
+    386.1
+   ],
+   "top_aggressors": [
+    [
+     "CM4_SD_DAT0",
+     19.2
+    ],
+    [
+     "CM4_GPIO18",
+     2.4
+    ],
+    [
+     "CM4_GPIO15",
+     0.74
+    ],
+    [
+     "SARADC_VIN3",
+     0.58
+    ]
+   ]
+  },
+  {
+   "iface": "microSD SDR104 208 MHz",
+   "label": "CM4_SD_DAT2",
+   "corner": "typ",
+   "rate": 208,
+   "height_mV": 1667.7622043928816,
+   "width_UI": 0.6676372712146422,
+   "mask_margin_mV": 400.08173996384886,
+   "pass_": true,
+   "swing_mV": 1694.1715982833914,
+   "overshoot_mV": 148.37681184918173,
+   "undershoot_mV": -148.38294172346812,
+   "xtalk_mV": 13.133753318836115,
+   "high_min_V": 1.6809637468429899,
+   "low_max_V": 0.013201540537535937,
+   "delay_ps": [
+    332.1
+   ],
+   "top_aggressors": [
+    [
+     "CM4_SD_CMD",
+     11.77
+    ],
+    [
+     "CM4_GPIO17",
+     0.64
+    ],
+    [
+     "CM4_nRPIBOOT",
+     0.3
+    ],
+    [
+     "CM4_SD_DAT3",
+     0.24
+    ]
+   ]
+  },
+  {
+   "iface": "microSD SDR104 208 MHz",
+   "label": "CM4_SD_DAT2",
+   "corner": "weak_heavy",
+   "rate": 208,
+   "height_mV": 1649.2797383795437,
+   "width_UI": 0.6589018302828619,
+   "mask_margin_mV": 280.5865215729567,
+   "pass_": true,
+   "swing_mV": 1695.698059897428,
+   "overshoot_mV": -0.008012356576658775,
    "undershoot_mV": 0.0,
-   "xtalk_mV": 3.972824088341512,
-   "high_min_V": 1.6830168231516915,
-   "low_max_V": 0.012519783265071603,
+   "xtalk_mV": 13.133753318836115,
+   "high_min_V": 1.6724839782571108,
+   "low_max_V": 0.02320423987756723,
    "delay_ps": [
-    390.7
-   ],
-   "top_aggressors": [
-    [
-     "CM4_SD_DAT0",
-     1.64
-    ],
-    [
-     "CM4_GPIO18",
-     1.16
-    ],
-    [
-     "SARADC_VIN3",
-     0.58
-    ],
-    [
-     "CM4_SD_DAT3",
-     0.26
-    ]
-   ]
-  },
-  {
-   "iface": "microSD SDR104 208 MHz",
-   "label": "CM4_SD_DAT1",
-   "corner": "strong_light",
-   "rate": 208,
-   "height_mV": 1684.469734650895,
-   "width_UI": 0.6765806988352745,
-   "mask_margin_mV": 276.00796404496543,
-   "pass_": true,
-   "swing_mV": 1692.6029653356784,
-   "overshoot_mV": 570.1265114093741,
-   "undershoot_mV": -570.1320448222298,
-   "xtalk_mV": 3.972824088341512,
-   "high_min_V": 1.688533791132811,
-   "low_max_V": 0.004064056481916181,
-   "delay_ps": [
-    390.7
-   ],
-   "top_aggressors": [
-    [
-     "CM4_SD_DAT0",
-     1.64
-    ],
-    [
-     "CM4_GPIO18",
-     1.16
-    ],
-    [
-     "SARADC_VIN3",
-     0.58
-    ],
-    [
-     "CM4_SD_DAT3",
-     0.26
-    ]
-   ]
-  },
-  {
-   "iface": "microSD SDR104 208 MHz",
-   "label": "CM4_SD_DAT2",
-   "corner": "typ",
-   "rate": 208,
-   "height_mV": 1682.8080057805923,
-   "width_UI": 0.6653494176372712,
-   "mask_margin_mV": 406.25564662090005,
-   "pass_": true,
-   "swing_mV": 1693.6166615018806,
-   "overshoot_mV": 162.7691956519024,
-   "undershoot_mV": -162.77576271539473,
-   "xtalk_mV": 5.33991250175931,
-   "high_min_V": 1.688208929941387,
-   "low_max_V": 0.0054009241607946915,
-   "delay_ps": [
-    352.8
+    332.1
    ],
    "top_aggressors": [
     [
      "CM4_SD_CMD",
-     2.74
-    ],
-    [
-     "CM4_GPIO14",
-     1.36
+     11.77
     ],
     [
      "CM4_GPIO17",
@@ -14696,43 +14729,10 @@
     [
      "CM4_nRPIBOOT",
      0.3
-    ]
-   ]
-  },
-  {
-   "iface": "microSD SDR104 208 MHz",
-   "label": "CM4_SD_DAT2",
-   "corner": "weak_heavy",
-   "rate": 208,
-   "height_mV": 1664.3598160357205,
-   "width_UI": 0.6638935108153078,
-   "mask_margin_mV": 289.49931796630466,
-   "pass_": true,
-   "swing_mV": 1695.27805314369,
-   "overshoot_mV": 0.013510164319718854,
-   "undershoot_mV": -0.023888304093278023,
-   "xtalk_mV": 5.33991250175931,
-   "high_min_V": 1.6798137071131811,
-   "low_max_V": 0.015453891077460622,
-   "delay_ps": [
-    352.8
-   ],
-   "top_aggressors": [
-    [
-     "CM4_SD_CMD",
-     2.74
     ],
     [
-     "CM4_GPIO14",
-     1.36
-    ],
-    [
-     "CM4_GPIO17",
-     0.64
-    ],
-    [
-     "CM4_nRPIBOOT",
-     0.3
+     "CM4_SD_DAT3",
+     0.24
     ]
    ]
   },
@@ -14741,27 +14741,23 @@
    "label": "CM4_SD_DAT2",
    "corner": "strong_light",
    "rate": 208,
-   "height_mV": 1681.5089462150324,
-   "width_UI": 0.6603577371048253,
-   "mask_margin_mV": 295.56840292071627,
+   "height_mV": 1666.4923950814657,
+   "width_UI": 0.6507903494176372,
+   "mask_margin_mV": 301.78104822040854,
    "pass_": true,
-   "swing_mV": 1692.2928032358739,
-   "overshoot_mV": 523.0757084478031,
-   "undershoot_mV": -523.0808770668596,
-   "xtalk_mV": 5.33991250175931,
-   "high_min_V": 1.686898466302626,
-   "low_max_V": 0.005389397209155718,
+   "swing_mV": 1692.8744927441826,
+   "overshoot_mV": 522.1354233233915,
+   "undershoot_mV": -522.1403030598873,
+   "xtalk_mV": 13.133753318836115,
+   "high_min_V": 1.6796811166129628,
+   "low_max_V": 0.013188671420827434,
    "delay_ps": [
-    352.8
+    332.1
    ],
    "top_aggressors": [
     [
      "CM4_SD_CMD",
-     2.74
-    ],
-    [
-     "CM4_GPIO14",
-     1.36
+     11.77
     ],
     [
      "CM4_GPIO17",
@@ -14770,6 +14766,10 @@
     [
      "CM4_nRPIBOOT",
      0.3
+    ],
+    [
+     "CM4_SD_DAT3",
+     0.24
     ]
    ]
   },
@@ -14778,18 +14778,18 @@
    "label": "CM4_SD_DAT3",
    "corner": "typ",
    "rate": 208,
-   "height_mV": 1667.8222893050026,
-   "width_UI": 0.6715890183028286,
-   "mask_margin_mV": 397.9735449913016,
+   "height_mV": 1669.1015498815673,
+   "width_UI": 0.6668053244592346,
+   "mask_margin_mV": 399.74790248872375,
    "pass_": true,
-   "swing_mV": 1693.0213713662786,
-   "overshoot_mV": 173.1126300115684,
-   "undershoot_mV": -173.11964358160316,
-   "xtalk_mV": 12.538922980989705,
-   "high_min_V": 1.680418278045141,
-   "low_max_V": 0.012595894437288943,
+   "swing_mV": 1693.233159973425,
+   "overshoot_mV": 163.52594658021548,
+   "undershoot_mV": -163.53265962433693,
+   "xtalk_mV": 12.007388584994924,
+   "high_min_V": 1.6811640013917717,
+   "low_max_V": 0.012062319090958538,
    "delay_ps": [
-    360.8
+    347.0
    ],
    "top_aggressors": [
     [
@@ -14797,12 +14797,12 @@
      6.13
     ],
     [
-     "CM4_SD_CLK",
-     5.22
+     "CM4_GPIO14",
+     4.31
     ],
     [
-     "CM4_GPIO14",
-     0.59
+     "CM4_GPIO17",
+     0.93
     ],
     [
      "CM4_SD_DAT1",
@@ -14815,18 +14815,18 @@
    "label": "CM4_SD_DAT3",
    "corner": "weak_heavy",
    "rate": 208,
-   "height_mV": 1652.0866894969101,
-   "width_UI": 0.6715890183028286,
-   "mask_margin_mV": 289.40407556318723,
+   "height_mV": 1653.9805598843673,
+   "width_UI": 0.6709650582362728,
+   "mask_margin_mV": 290.5844217414639,
    "pass_": true,
-   "swing_mV": 1694.8606833470258,
-   "overshoot_mV": 0.06337455884275478,
-   "undershoot_mV": -0.07518505518855356,
-   "xtalk_mV": 12.538922980989705,
-   "high_min_V": 1.6734681100390443,
-   "low_max_V": 0.021381420542134003,
+   "swing_mV": 1695.0335026374976,
+   "overshoot_mV": 0.05869194338292694,
+   "undershoot_mV": -0.07010461971757032,
+   "xtalk_mV": 12.007388584994924,
+   "high_min_V": 1.67450170025883,
+   "low_max_V": 0.02052114037446265,
    "delay_ps": [
-    360.8
+    347.0
    ],
    "top_aggressors": [
     [
@@ -14834,12 +14834,12 @@
      6.13
     ],
     [
-     "CM4_SD_CLK",
-     5.22
+     "CM4_GPIO14",
+     4.31
     ],
     [
-     "CM4_GPIO14",
-     0.59
+     "CM4_GPIO17",
+     0.93
     ],
     [
      "CM4_SD_DAT1",
@@ -14852,18 +14852,18 @@
    "label": "CM4_SD_DAT3",
    "corner": "strong_light",
    "rate": 208,
-   "height_mV": 1666.3649110387971,
-   "width_UI": 0.6595257903494176,
-   "mask_margin_mV": 285.740500300999,
+   "height_mV": 1667.6594528451521,
+   "width_UI": 0.6530782029950083,
+   "mask_margin_mV": 292.27341995844625,
    "pass_": true,
-   "swing_mV": 1691.538931580979,
-   "overshoot_mV": 523.0827093663304,
-   "undershoot_mV": -523.0882564888864,
-   "xtalk_mV": 12.538922980989705,
-   "high_min_V": 1.6789492691551664,
-   "low_max_V": 0.012584271016715573,
+   "swing_mV": 1691.766817089525,
+   "overshoot_mV": 526.9297670005133,
+   "undershoot_mV": -526.9350820257602,
+   "xtalk_mV": 12.007388584994924,
+   "high_min_V": 1.6797105509986874,
+   "low_max_V": 0.01205102864257743,
    "delay_ps": [
-    360.8
+    347.0
    ],
    "top_aggressors": [
     [
@@ -14871,12 +14871,12 @@
      6.13
     ],
     [
-     "CM4_SD_CLK",
-     5.22
+     "CM4_GPIO14",
+     4.31
     ],
     [
-     "CM4_GPIO14",
-     0.59
+     "CM4_GPIO17",
+     0.93
     ],
     [
      "CM4_SD_DAT1",

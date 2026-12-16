@@ -20,34 +20,33 @@ A slide switch picks whether the SoC's single USB 2.0 OTG port goes to the USB-C
 
 ## 40-pin header
 
-Power and ground pins are all there (3.3 V from a regulator of its own, 5 V, 8 × GND). 17 of the 28 signal pins
-are wired. These 11 are not connected:
+All 40 pins are wired, in the Raspberry Pi's order: 3.3 V from a regulator of its own, 5 V, 8 × GND and all 28
+signal pins (GPIO2–27, ID_SD/ID_SC).
 
-| Pin | Pi name | | Pin | Pi name |
-|---|---|---|---|---|
-| 3 | GPIO2 (SDA1) | | 19 | GPIO10 (MOSI) |
-| 5 | GPIO3 (SCL1) | | 23 | GPIO11 (SCLK) |
-| 7 | GPIO4 | | 29 | GPIO5 |
-| 11 | GPIO17 | | 31 | GPIO6 |
-| 13 | GPIO27 | | 35 | GPIO19 |
-| 15 | GPIO22 | | | |
+## Left side layout
 
-Their lines end deep inside the module core, behind the row of vias that the removed connector's outer pin row
-left at the core's edge. Only a few lines fit through the gaps in that row, and the microSD lines and the buttons
-come first. Wiring them all means laying the copper of that strip of the core again. The list is found by
-`design/route/left.py` and kept in `design/header-nc.json`.
+The header sits along the west edge, the microSD socket on the south edge (the card goes in from the south, the
+socket's shell 0.1 mm inside the board edge), the reset and boot buttons and the activity LED in the north. The
+17 mm between the core and the header is where the header's lines, which leave the core side by side in a 9 mm
+window, spread out to their pins.
 
 ## What changed in the module core
 
-`python3 tools/core_diff.py` compares the core with the published board: 1761 of 1769 traces and 1384 of 1399 vias
-are identical, all DDR and eMMC copper among them. Left out (`design/core-removals.json`):
+`python3 tools/core_diff.py` compares the core with the published board: 1703 of 1769 traces and 1335 of 1399 vias
+are identical. All 191 DDR and eMMC traces are among them, and no copper of a high-speed pair (HDMI, PCIe, USB,
+MIPI) is touched. What changed:
 
-- dead ends of two lines no part uses any more (nEXTRST, Camera_GPIO), with their vias
-- nine ground vias that sat between the removed connector's pads
-- the top-layer run of the power LED line, laid again around the header's way out
-- the last piece of the HDMI hot-plug line, cut and joined to the new HDMI socket
+- **The old connector strip.** Every line that ended on the removed connector's pads (header GPIOs, microSD,
+  buttons, LEDs, and a few lines no part uses now) is cut back to where it enters the strip at the core's west edge
+  (x = −14.45 mm). Its stubs and vias in the strip are removed, and the line is laid again from there with 0.25 mm
+  micro vias. The 16 ground vias that sat on the connector's ground pads go too. `design/route/left.py`,
+  `design/route/strip.py`.
+- Dead ends of two lines no part uses any more (nEXTRST, Camera_GPIO), with their vias
+  (`design/core-removals.json`).
+- The last piece of the HDMI hot-plug line, cut and joined to the new HDMI socket.
 
-The ground and power planes are extended over the new board area.
+The ground and power planes are extended over the new board area, and the core's planes get clearance holes where
+the new vias pass through them.
 
 ## Build and check
 
@@ -90,13 +89,19 @@ the interface's mask (limits and sources in `sim/SOURCES.md`). Worst-case margin
 | PCIe 2.0 to and from the Ethernet chip | pass | 87 mV |
 | PCIe reference clock | pass | 911 mV |
 | USB 2.0 high speed: SoC to USB-C, SoC to hub, hub to USB-A | pass | 64 mV |
-| microSD SDR104, 208 MHz | pass | 66 mV |
+| microSD SDR104, 208 MHz | pass | 70 mV |
 
 HDMI at 1.4 rates needs the SoC's transmitter source termination switched on (a driver setting), as on the module.
 Ethernet's four pairs to the jack are 4 to 9 mm long with up to 2.6 mm difference inside a pair (about 17 ps,
 against an 8 ns symbol).
 
 ## Known notes
+
+- tscircuit reports three courtyard overlaps among the added parts (R49/D9, C184/C185, microSD J7/header J8). Pads
+  keep 0.3 mm or more, copper spacing passes the checks, and the bodies do not touch (J7's shell is 1.4 mm from
+  the header's housing).
+- `design/route/right.py`, run from scratch, does not find a route for HDMI_5V. The same happens on the first
+  commit; the routed copper in `ext/right.json` is complete and passes every check.
 
 - The USB-C socket's own footprint has two locating pegs 0.17 mm from its shell pads (the part's recommended
   footprint).

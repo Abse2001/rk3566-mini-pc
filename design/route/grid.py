@@ -122,7 +122,9 @@ class Window:
         return out
 
     def via_ok(self, nets, via=VIA):
-        r = int(math.ceil((via["d"] / 2 - W / 2) / STEP - 1e-9))
+        # the via's pad keeps CLEAR from other copper, its hole HOLE_CLEAR; a grid with no slack of its own gets the
+        # rounding margin here, since the hole rule has none to spare
+        r = int(math.ceil((max(via["d"] / 2, via["hole"] / 2 + HOLE_CLEAR - CLEAR) - W / 2 + SLACK - self.slack) / STEP - 1e-9))
         p = self.passable(nets)
         yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
         k = (xx * xx + yy * yy) <= r * r
