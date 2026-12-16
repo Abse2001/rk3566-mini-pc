@@ -71,6 +71,12 @@ The board is generated from data:
 | checks on the built board | `python3 tools/check.py` |
 | signal simulations | `python3 sim/export.py && python3 sim/run.py` |
 
+Publishing to tscircuit.com uses the prebuilt board, so the site does not build it again: copy `index.circuit.json`
+to `dist/index/circuit.json` and run `tsci push index.tsx --include-dist` with a tsci CLI recent enough to record
+the uploaded dist as the build (it prints "Using uploaded dist as the build, skipping cloud build"). The upload
+holds only what the board build needs: `index.tsx`, `source/`, `board-data/`, `imports/`, the config files and the
+dist. Fabrication files are generated from the site.
+
 `tools/check.py` measures exact geometry against JLCPCB's rules: copper clearance, hole to copper, hole to hole,
 copper to edge, and that every net is one piece and no two nets touch.
 
